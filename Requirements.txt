@@ -1,0 +1,40 @@
+Elevator System
+
+Assumptions:
+1. Multi-elevator system with 3 elevators
+2. Floors range from -2 to 20
+3. Elevator capacity = 10 people
+4. System configuration is fixed for current scope
+
+Functional Requirements:
+1. User can request elevator using UP/DOWN buttons from floors
+2. User can select destination floors from inside elevator
+3. Elevator should maintain:
+   - currentFloor
+   - direction
+   - state
+4. Elevator should not accept requests beyond capacity
+5. System should support multiple elevator allocation strategies
+6. System should handle both:
+   - external requests
+   - internal requests
+
+Non-Functional Requirements:
+1. Highly available
+2. Low latency
+3. Efficient elevator scheduling/allocation
+4. Thread-safe
+5. Extensible design
+
+Class Design:
+1. ElevatorSystem: List<Elevator> elevators, ElevatorSelectionStrategy strategy, serveExternalRequest(ExternalRequest request)
+2. Direction enum: UP, DOWN, IDLE
+3. Elevator: String elevatorId, double maxWeight, double currWeight,
+   PriorityQueue<Integer> upRequests, PriorityQueue<Integer> downRequests, ElevatorState state,
+   Direction direction, int currentFloor, addRequest(int floor), move()
+4. ElevatorState: IDLE, MOVING, UNDER_MAINTENANCE
+5. ExternalRequest: int sourceFloor, Direction direction
+6. InternalRequest: int destinationFloor
+4. IElevatorSelectionStrategy: selectElevator(List<Elevator> elevators, ExternalRequest request)
+5. NearestElevatorSelectionStrategy (implements IElevatorSelectionStrategy)
+6. LeastBusyElevatorSelectionStrategy (implements IElevatorSelectionStrategy)
